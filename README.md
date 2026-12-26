@@ -1,44 +1,42 @@
-    def load_tasks():
-    try:
-        with open("tasks.txt", "r") as f:
-            return [line.strip() for line in f.readlines()]
-    except FileNotFoundError:
-        return []
+# Daily Task Tracker
 
-    def save_tasks(tasks):
-    with open("tasks.txt", "w") as f:
-        for task in tasks:
-            f.write(task + "\n")
+A small command-line app for keeping a list of tasks, written in Python with no dependencies. Tasks are saved in a text file, so they are still there the next time you run it.
 
-    def main():
-    tasks = load_tasks()
-    while True:
-        print("\n1. View Tasks\n2. Add Task\n3. Delete Task\n4. Exit")
-        choice = input("Choose an option: ")
+## Run
 
-        if choice == "1":
-            for idx, task in enumerate(tasks, 1):
-                print(f"{idx}. {task}")
-        elif choice == "2":
-            new_task = input("Enter task: ")
-            tasks.append(new_task)
-            save_tasks(tasks)
-        elif choice == "3":
-            for idx, task in enumerate(tasks, 1):
-                print(f"{idx}. {task}")
-            try:
-                del_index = int(input("Enter task number to delete: ")) - 1
-                if 0 <= del_index < len(tasks):
-                    tasks.pop(del_index)
-                    save_tasks(tasks)
-                else:
-                    print("Invalid task number.")
-            except ValueError:
-                print("Please enter a number.")
-        elif choice == "4":
-            break
-        else:
-            print("Invalid option.")
+You need Python 3.
 
-    if __name__ == "__main__":
-      main()
+```bash
+git clone https://github.com/vipkiller067/daily-task-tracker.git
+cd daily-task-tracker
+python task_tracker.py
+```
+
+## Usage
+
+Choose an option by typing its number:
+
+```
+1. View Tasks
+2. Add Task
+3. Delete Task
+4. Exit
+Choose an option: 2
+Enter task: Revise linked lists
+```
+
+To delete a task, choose `3` and enter the number shown beside it.
+
+Tasks are stored one per line in `tasks.txt`, in the folder you run the app from.
+
+## Tests
+
+```bash
+pip install pytest
+python -m pytest
+```
+
+## Limitations
+
+- Tasks have no due dates, priorities or completed state. You can only add, view and delete them.
+- It is designed for one person running one copy at a time.
