@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Your saved tasks
+tasks.txt
